@@ -1,0 +1,10 @@
+Pyramid>=2,<3
+SQLAlchemy>=2,<2.1
+alembic>=1.14,<2
+psycopg[binary]>=3,<4
+waitress>=3,<4
+plaster-pastedeploy>=1,<2
+python-dotenv>=1,<2
+marshmallow>=4,<5
+pytest>=8,<10
+WebTest>=3,<4

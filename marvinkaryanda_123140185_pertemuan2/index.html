@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ruang Kuliah | Dashboard Mahasiswa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="workspace-header">
+    <div class="wrap masthead">
+      <div>
+        <h1>Ruang Kuliah</h1>
+        <p>Catat tugas kuliah dan cek tenggatnya.</p>
+      </div>
+      <section class="weather" aria-labelledby="weather-title">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+        <div>
+          <h2 id="weather-title">Cuaca kampus ITERA</h2>
+          <p id="weather" role="status">Memuat cuaca…</p>
+        </div>
+        <button id="refresh-weather" type="button">Perbarui</button>
+      </section>
+    </div>
+  </header>
+  <main class="wrap main-grid">
+    <section class="task-editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">Form tugas</h2>
+      <form id="task-form" novalidate>
+        <label for="title">Judul tugas</label>
+        <input id="title" name="title" required maxlength="120" placeholder="Contoh: Review laporan praktikum" aria-describedby="form-error">
+        <label for="course">Mata kuliah</label>
+        <input id="course" name="course" required maxlength="80" placeholder="Contoh: Pemrograman Web" aria-describedby="form-error">
+        <label for="deadline">Tenggat</label>
+        <input id="deadline" name="deadline" type="date" required aria-describedby="form-error">
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit">Tambah tugas</button>
+          <button id="cancel" class="secondary" type="button" hidden>Batal</button>
+        </div>
+      </form>
+      <p id="storage-status" class="error" role="status"></p>
+    </section>
+    <section class="list-panel" aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">Daftar tugas</h2>
+        <div class="counts" aria-live="polite">
+          <span><strong id="open-count">0</strong> aktif</span>
+          <span><strong id="done-count">0</strong> selesai</span>
+        </div>
+      </div>
+      <p id="empty" class="empty">Belum ada tugas. Isi form untuk menambahkan tugas pertama.</p>
+      <ul id="task-list" tabindex="-1" aria-label="Daftar tugas kuliah"></ul>
+    </section>
+  </main>
+</body>
+</html>

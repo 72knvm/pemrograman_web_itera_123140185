@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasir Kantin | Mini POS</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand">
+      <span class="brand-mark" aria-hidden="true">▤</span>
+      <h1>Kasir Kantin</h1>
+      <button id="reset" class="secondary" type="button">Transaksi baru</button>
+    </div>
+  </header>
+  <main class="wrap workspace">
+    <p id="storage-warning" class="error storage-warning" role="status" hidden></p>
+    <div class="register">
+      <section class="panel" aria-labelledby="judul-form">
+        <h2 id="judul-form">Tambah barang</h2>
+        <form id="item-form" novalidate>
+          <div>
+            <label for="nama">Nama barang</label>
+            <input id="nama" name="nama" placeholder="Contoh: Air Mineral" required minlength="3" aria-describedby="nama-error">
+            <small id="nama-error" class="error" hidden></small>
+          </div>
+          <div>
+            <label for="harga">Harga satuan (Rp)</label>
+            <input id="harga" name="harga" type="number" min="500" step="any" inputmode="decimal" placeholder="5000" required aria-describedby="harga-error">
+            <small id="harga-error" class="error" hidden></small>
+          </div>
+          <div>
+            <label for="qty">Jumlah</label>
+            <input id="qty" name="qty" type="number" min="1" step="1" inputmode="numeric" placeholder="1" required aria-describedby="qty-error">
+            <small id="qty-error" class="error" hidden></small>
+          </div>
+          <button type="submit">Tambah barang</button>
+        </form>
+      </section>
+      <section class="panel cart" aria-labelledby="judul-keranjang">
+        <div class="cart-heading">
+          <h2 id="judul-keranjang">Keranjang belanja</h2>
+          <span id="cart-count" class="tag" aria-live="polite">0 barang</span>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Daftar barang">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">No</th><th scope="col">Nama barang</th>
+                <th scope="col">Harga satuan</th><th scope="col">Qty</th>
+                <th scope="col">Subtotal</th><th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cart-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <aside class="receipt" aria-labelledby="judul-bayar">
+      <h2 id="judul-bayar">Pembayaran</h2>
+      <dl>
+        <div><dt>Total belanja</dt><dd id="total">Rp0</dd></div>
+        <div><dt>Diskon</dt><dd id="diskon">Rp0</dd></div>
+      </dl>
+      <p class="hint">Diskon 10% untuk belanja mulai Rp50.000.</p>
+      <div class="grand-total"><span>Total akhir</span><strong id="total-akhir">Rp0</strong></div>
+      <label for="bayar">Uang bayar (Rp)</label>
+      <input id="bayar" type="number" min="0" step="any" inputmode="decimal" placeholder="0" aria-describedby="status-bayar">
+      <div class="change"><span>Kembalian</span><output id="kembalian" for="bayar">—</output></div>
+      <p id="status-bayar" class="error" role="status" hidden></p>
+    </aside>
+  </main>
+</body>
+</html>

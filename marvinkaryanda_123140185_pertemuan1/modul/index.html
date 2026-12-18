@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latihan JavaScript Dasar</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="variabel.js" defer></script>
+  <script src="loop-fungsi.js" defer></script>
+  <script src="array-objek.js" defer></script>
+  <script src="dom-fetch.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand"><h1>Latihan JavaScript Dasar</h1></div>
+  </header>
+  <main class="wrap register" style="padding-block: 22px">
+    <p><a href="../index.html">Kembali ke Mini POS</a></p>
+    <section class="panel">
+      <h2>Variabel dan kondisional</h2>
+      <ul id="kondisional"></ul>
+    </section>
+    <section class="panel">
+      <h2>Loop dan fungsi</h2>
+      <ul id="perulangan"></ul>
+      <form id="bmi-form">
+        <div><label for="berat">Berat (kg)</label><input id="berat" type="number" min="1" step="any" required></div>
+        <div><label for="tinggi">Tinggi (m)</label><input id="tinggi" type="number" min=".1" step="any" required></div>
+        <button type="submit">Hitung BMI</button>
+      </form>
+      <p id="bmi" role="status"></p>
+    </section>
+    <section class="panel">
+      <h2>Array dan objek</h2>
+      <ul id="array-objek"></ul>
+    </section>
+    <section class="panel">
+      <h2>DOM dan Fetch</h2>
+      <button id="ambil" type="button">Muat contoh data</button>
+      <p id="status-fetch" role="status"></p>
+      <ul id="hasil-fetch"></ul>
+    </section>
+  </main>
+</body>
+</html>
